@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Add two numbers - Run sandbox web</title>
+  <style>
+    :root { --page: #f1f3f6; --card: #ffffff; --text: #17202e; --line: #6b7789; --accent: #1d4ed8; --on-accent: #ffffff; --error: #b4152b; }
+    @media (prefers-color-scheme: dark) {
+      :root { --page: #0f141c; --card: #19202b; --text: #e6eaf2; --line: #7d899c; --accent: #8ab4ff; --on-accent: #0b1220; --error: #ff9aa6; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2rem 1rem; background: var(--page); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 26rem; margin: 0 auto; padding: 1.5rem; background: var(--card); border-radius: 0.75rem; }
+    h1 { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.25; }
+    label { display: block; margin-bottom: 0.25rem; }
+    input, button { width: 100%; min-height: 2.75rem; border-radius: 0.5rem; font: inherit; }
+    input { margin-bottom: 1rem; padding: 0.5rem 0.75rem; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+    button { border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    #result { min-height: 1.5rem; margin: 1rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+    #result.failed { color: var(--error); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Add two numbers</h1>
+    <form id="sum-form">
+      <label for="a">First number</label>
+      <input id="a" name="a" inputmode="decimal" autocomplete="off" required>
+      <label for="b">Second number</label>
+      <input id="b" name="b" inputmode="decimal" autocomplete="off" required>
+      <button type="submit">Add</button>
+    </form>
+    <p id="result" role="status"></p>
+  </main>
+  <script type="module">
+    import { addNumbers, show } from './calculator.js';
+
+    const form = document.getElementById('sum-form');
+    const result = document.getElementById('result');
+    let latest = 0;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const request = ++latest;
+      show(result, { failed: false, text: 'Adding...' });
+      const answer = await addNumbers(form.elements.a.value, form.elements.b.value);
+      if (request === latest) show(result, answer);
+    });
+  </script>
+</body>
+</html>
