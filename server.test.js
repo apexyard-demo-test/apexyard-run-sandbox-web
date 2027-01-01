@@ -73,3 +73,8 @@ test('refuses a method that is not GET', async (t) => {
   assert.equal((await fetch(`${web}/api/sum`, { method: 'POST' })).status, 405);
   assert.deepEqual(seen, []);
 });
+
+test('the page has a button that clears the form', async (t) => {
+  const { web } = await start(t, good);
+  assert.match(await (await fetch(web)).text(), /<button type="reset">Clear<\/button>/);
+});

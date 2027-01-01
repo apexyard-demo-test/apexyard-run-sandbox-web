@@ -13,5 +13,7 @@ Set `PORT` to change the port of the page. Set `SERVICE_URL` if the service is a
 ## Calls of the service
 The page uses one call: `GET /api/sum?a=<n>&b=<n>`. It returns `{ "result": a + b }`, or status 400 with `{ "error": "..." }`. The server of the page sends each `GET` below `/api/` on to the service. It waits at most 5 seconds. When the service does not answer, it returns status 502.
 
+Use **Clear** to empty both fields and the message.
+
 ## Test
 Run `npm test`. The tests use a stand-in of the service on a free port. They do not need the service or the internet.
